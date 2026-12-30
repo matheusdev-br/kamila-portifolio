@@ -7,13 +7,12 @@
     "ano": "2026",
     "skus": "8 SKUs · 3 sabores",
     "formatos": "1 L, 500 ml e 250 ml",
-    "capa": "assets/projetos/oba-sucos-refrigerados/01-hero.jpg",
-    "completo": "assets/projetos/oba-sucos-refrigerados/oba-sucos-refrigerados-behance-completo.jpg",
-    "resumo": "Cada garrafa veste a cor do próprio sabor, com formas curvas que criam bloco visual na geladeira e tipografia condensada para ler de longe.",
+    "capa": "assets/projetos/oba-sucos-refrigerados/01-hero-diagonal.jpg",
+    "completo": "assets/projetos/oba-sucos-refrigerados/oba-sucos-refrigerados-v4-behance-completo.jpg",
+    "resumo": "Apresentação visual com foco total nas embalagens, cores e ambientações com frutas, gelo e respingos próximos de cada sabor.",
     "descricao": [
       "Apresentação da linha de sucos e bebidas refrigeradas òba Bem Querer, com três sabores e oito versões entre 1 L, 500 ml e 250 ml.",
-      "Em geladeira cheia, o cliente escolhe primeiro pela cor. Cada garrafa assume a paleta do próprio sabor, com curvas orgânicas que se cruzam no rótulo e ajudam a reconhecer a linha inteira de relance.",
-      "O laranja e o âmbar identificam o suco integral de laranja. O verde-folha traz o frescor de abacaxi com hortelã. O roxo fechado separa a bebida mista de açaí e banana dos sucos 100%, mantendo a leitura direta sem precisar caçar informação pequena."
+      "Nesta versão, as lâminas ficam limpas e 100% visuais, colocando o design da embalagem, as cores e os elementos naturais de cada sabor em primeiro plano."
     ],
     "paleta": [
       { "nome": "Laranja", "hex": "#EE8624" },
@@ -24,16 +23,15 @@
       { "nome": "Ameixa", "hex": "#512D73" }
     ],
     "laminas": [
-      "assets/projetos/oba-sucos-refrigerados/01-hero.jpg",
-      "assets/projetos/oba-sucos-refrigerados/02-conceito.jpg",
-      "assets/projetos/oba-sucos-refrigerados/03-paleta-sistema.jpg",
-      "assets/projetos/oba-sucos-refrigerados/04-sku-laranja.jpg",
-      "assets/projetos/oba-sucos-refrigerados/05-sku-abacaxi-hortela.jpg",
-      "assets/projetos/oba-sucos-refrigerados/06-sku-acai-banana.jpg",
-      "assets/projetos/oba-sucos-refrigerados/07-tamanhos-familia.jpg",
-      "assets/projetos/oba-sucos-refrigerados/08-detalhes-craft.jpg",
-      "assets/projetos/oba-sucos-refrigerados/09-parede-sabores.jpg",
-      "assets/projetos/oba-sucos-refrigerados/10-encerramento.jpg"
+      "assets/projetos/oba-sucos-refrigerados/01-hero-diagonal.jpg",
+      "assets/projetos/oba-sucos-refrigerados/02-bento-cores.jpg",
+      "assets/projetos/oba-sucos-refrigerados/03-laranja-splash.jpg",
+      "assets/projetos/oba-sucos-refrigerados/04-abacaxi-splash.jpg",
+      "assets/projetos/oba-sucos-refrigerados/05-acai-splash.jpg",
+      "assets/projetos/oba-sucos-refrigerados/06-leque-dinamico.jpg",
+      "assets/projetos/oba-sucos-refrigerados/07-arco-familia.jpg",
+      "assets/projetos/oba-sucos-refrigerados/08-macro-cards.jpg",
+      "assets/projetos/oba-sucos-refrigerados/09-parede-sabores.jpg"
     ]
   }
 ]
