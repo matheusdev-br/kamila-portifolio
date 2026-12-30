@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apresentação — Kamila Cristina</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Kamila Cristina</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html#projetos">&larr; Todos os projetos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-header" id="case-header"></section>
+    <section class="behance-stack" id="behance-stack"></section>
+  </main>
+
+  <footer>
+    Kamila Cristina · Design de Embalagens
+  </footer>
+
+  <div class="toast" id="toast">Cor copiada</div>
+
+  <script>
+    const headerEl = document.getElementById('case-header');
+    const stackEl = document.getElementById('behance-stack');
+    const toast = document.getElementById('toast');
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('slug');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    fetch('data/projects.json')
+      .then(r => r.json())
+      .then(projects => {
+        const project = projects.find(p => p.slug === slug) || projects[0];
+        if (!project) {
+          headerEl.innerHTML = '<h1>Projeto não encontrado</h1>';
+          return;
+        }
+        document.title = `${project.titulo} — ${project.subtitulo} | Kamila Cristina`;
+
+        const paragraphs = (project.descricao || []).map(t => `<p>${t}</p>`).join('');
+        const swatches = (project.paleta || []).map(c =>
+          `<button class="palette-chip" data-hex="${c.hex}" title="Copiar ${c.hex}">
+            <i style="background:${c.hex}"></i>
+            <span>${c.hex}</span>
+          </button>`
+        ).join('');
+
+        headerEl.innerHTML = `
+          <a class="back-link" href="index.html#projetos">&larr; Voltar para projetos</a>
+          <div class="case-grid-head">
+            <div>
+              <div class="eyebrow">${project.categoria} · ${project.ano}</div>
+              <h1>${project.titulo}</h1>
+              <div class="subtitle">${project.subtitulo}</div>
+              <div class="case-copy">${paragraphs}</div>
+            </div>
+            <div class="case-meta-box">
+              <div class="meta-item">
+                <span>Linha</span>
+                <strong>${project.skus}</strong>
+              </div>
+              <div class="meta-item">
+                <span>Formatos</span>
+                <strong>${project.formatos || 'Diversos'}</strong>
+              </div>
+              <div class="meta-item">
+                <span>Paleta do projeto</span>
+                <div class="palette-chips">${swatches}</div>
+              </div>
+              <div class="btn-row">
+                ${project.completo ? `<a class="btn" href="${project.completo}" target="_blank" rel="noopener">Abrir imagem completa (JPG)</a>` : ''}
+                <a class="btn secondary" href="index.html#projetos">Ver mais projetos</a>
+              </div>
+            </div>
+          </div>
+        `;
+
+        headerEl.querySelectorAll('.palette-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const hex = btn.getAttribute('data-hex');
+            navigator.clipboard?.writeText(hex);
+            showToast(`Cor ${hex} copiada`);
+          });
+        });
+
+        const slides = project.laminas || (project.completo ? [project.completo] : []);
+        stackEl.innerHTML = slides.map((src, i) =>
+          `<img src="${src}" alt="${project.titulo} — lâmina ${i + 1}" loading="${i < 2 ? 'eager' : 'lazy'}" />`
+        ).join('');
+      });
+  </script>
+</body>
+</html>
