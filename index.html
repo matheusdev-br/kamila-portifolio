@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kamila Cristina — Design de Embalagens</title>
+  <meta name="description" content="Portfólio de embalagens de Kamila Cristina. Projetos com foco em cor, clareza de rótulo e presença de gôndola." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Kamila Cristina</span>
+      </a>
+      <nav class="nav">
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Portfólio · Design de embalagem</div>
+      <h1>Embalagens com cor, leitura direta e presença de gôndola.</h1>
+      <p>Seleção de projetos e apresentações completas de linhas de produto, organizadas por sabor, cor e acabamento.</p>
+    </section>
+
+    <section id="projetos">
+      <div class="filters">
+        <div class="chip-row" id="category-filters"></div>
+        <div class="count-label" id="project-count"></div>
+      </div>
+
+      <div class="grid" id="project-grid"></div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div>
+        <div class="eyebrow">Sobre o portfólio</div>
+        <h2>Feito para ver cada linha de perto</h2>
+      </div>
+      <div>
+        <p>
+          Cada case reúne a visão geral da linha, o sistema de cores entre sabores, os detalhes de leitura do rótulo e o impacto da repetição na prateleira. Novos projetos de embalagem são adicionados aqui conforme ficam prontos, sempre em formato contínuo pronto para consulta.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Kamila Cristina · Design de Embalagens
+  </footer>
+
+  <script>
+    const grid = document.getElementById('project-grid');
+    const filterRow = document.getElementById('category-filters');
+    const countLabel = document.getElementById('project-count');
+    let allProjects = [];
+    let activeCategory = 'Todos';
+
+    function renderFilters(projects) {
+      const categories = ['Todos', ...new Set(projects.map(p => p.categoria))];
+      filterRow.innerHTML = '';
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (cat === activeCategory ? ' active' : '');
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderFilters(allProjects);
+          renderGrid();
+        };
+        filterRow.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const filtered = activeCategory === 'Todos'
+        ? allProjects
+        : allProjects.filter(p => p.categoria === activeCategory);
+
+      countLabel.textContent = filtered.length === 1
+        ? '1 apresentação publicada'
+        : `${filtered.length} apresentações publicadas`;
+
+      grid.innerHTML = '';
+      filtered.forEach((p, idx) => {
+        const card = document.createElement('a');
+        card.href = `projeto.html?slug=${encodeURIComponent(p.slug)}`;
+        card.className = 'card' + (idx === 0 && filtered.length === 1 ? ' featured' : (idx === 0 && activeCategory === 'Todos' ? ' featured' : ''));
+
+        const dots = (p.paleta || []).slice(0, 6).map(c =>
+          `<span class="swatch-dot" style="background:${c.hex}" title="${c.nome} (${c.hex})"></span>`
+        ).join('');
+
+        card.innerHTML = `
+          <div class="card-media">
+            <img src="${p.capa}" alt="${p.titulo} — ${p.subtitulo}" loading="eager" />
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-meta">
+                <span class="pill">${p.categoria}</span>
+                <span>${p.ano}</span>
+                <span>· ${p.skus}</span>
+              </div>
+              <h2 class="card-title">${p.titulo}</h2>
+              <div class="card-sub">${p.subtitulo}</div>
+              <p class="card-desc">${p.resumo}</p>
+            </div>
+            <div class="card-footer">
+              <div class="swatch-row">${dots}</div>
+              <span class="cta">Ver apresentação &rarr;</span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    fetch('data/projects.json')
+      .then(r => r.json())
+      .then(data => {
+        allProjects = data;
+        renderFilters(allProjects);
+        renderGrid();
+      })
+      .catch(() => {
+        grid.innerHTML = '<p style="color:#6e5c4d;">Não foi possível carregar os projetos agora.</p>';
+      });
+  </script>
+</body>
+</html>
